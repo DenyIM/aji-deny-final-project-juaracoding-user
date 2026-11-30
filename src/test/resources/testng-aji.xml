@@ -18,6 +18,7 @@
     <test name="Tester Aji - Karyawan Web UI (76 TCs) &amp; REST API Group B (73 TCs)">
         <classes>
             <class name="com.juaracoding.magang.tests.user.aji.ActivityHistoryTest" />
+            <class name="com.juaracoding.magang.tests.user.aji.CorrectionTest" />
         </classes>
     </test>
 

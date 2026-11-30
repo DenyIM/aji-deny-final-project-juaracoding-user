@@ -532,14 +532,22 @@ public final class AdminApiHelper {
      */
     public static String createPendingCorrection(String dateInIso, String dateOutIso, boolean isWfh) {
         ApiSession session = loginAsDefaultUser();
+        return createPendingCorrectionForUser(session.token(), session.userId(), dateInIso, dateOutIso, isWfh);
+    }
+
+    /**
+     * Seeding pengajuan Koreksi Absen untuk user tertentu via POST /activity-correction.
+     */
+    public static String createPendingCorrectionForUser(String userToken, String userId, String dateInIso, String dateOutIso, boolean isWfh) {
         Map<String, Object> body = new HashMap<>();
+        body.put("user_id", userId);
         body.put("date_in", dateInIso);
         body.put("date_out", dateOutIso);
         body.put("time_zone", "+07:00");
         body.put("is_wfh", isWfh);
 
         Response res = given()
-                .spec(authSpec(session.token()))
+                .spec(authSpec(userToken))
                 .body(body)
         .when()
                 .post(Constants.API_CORRECTIONS_ENDPOINT)
@@ -553,6 +561,24 @@ public final class AdminApiHelper {
         }
         logger.warn("Seed activity-correction did not succeed: {}", res.asString());
         return null;
+    }
+
+    /**
+     * Mengambil ID koreksi absen terbaru milik user tertentu melalui GET /activity-correction.
+     */
+    public static String findLatestUserCorrectionId(String userToken, String userId) {
+        Response res = given()
+                .spec(authSpec(userToken))
+                .queryParam("user_id", userId)
+                .queryParam("$limit", 1)
+                .queryParam("$sort[created_at]", -1)
+        .when()
+                .get(Constants.API_CORRECTIONS_ENDPOINT)
+        .then()
+                .extract()
+                .response();
+        List<String> ids = res.jsonPath().getList("data.id");
+        return (ids != null && !ids.isEmpty()) ? ids.get(0) : null;
     }
 
     /**
@@ -624,9 +650,12 @@ public final class AdminApiHelper {
         Map<String, Object> body = new HashMap<>();
         body.put("status", approve ? "APPROVED" : "REJECTED");
         body.put("is_approve", approve);
+        body.put("approved_by", admin.userId());
         if (!approve && rejectReason != null && !rejectReason.isBlank()) {
+            body.put("reason", rejectReason);
             body.put("reason_reject", rejectReason);
             body.put("reject_reason", rejectReason);
+            body.put("reject_notes", rejectReason);
             body.put("notes", rejectReason);
         }
 
@@ -639,7 +668,8 @@ public final class AdminApiHelper {
                 .extract()
                 .response();
 
-        logger.info("Hybrid Admin PATCH {}/{} (approve={}) -> HTTP {}", endpointPath, recordId, approve, res.getStatusCode());
+        logger.info("Hybrid Admin PATCH {}/{} (approve={}) -> HTTP {} | {}",
+                endpointPath, recordId, approve, res.getStatusCode(), res.asString());
         return res.getStatusCode() == 200 || res.getStatusCode() == 201;
     }
 
