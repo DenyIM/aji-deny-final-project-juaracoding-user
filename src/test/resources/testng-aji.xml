@@ -16,7 +16,9 @@
         UserProfileTest, LeaderStaffTest, UserCrossModuleAjiE2ETest, UserGroupBApiTest.
     -->
     <test name="Tester Aji - Karyawan Web UI (76 TCs) &amp; REST API Group B (73 TCs)">
-        <classes />
+        <classes>
+            <class name="com.juaracoding.magang.tests.user.aji.ActivityHistoryTest" />
+        </classes>
     </test>
 
 </suite>
