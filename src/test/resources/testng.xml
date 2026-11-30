@@ -31,6 +31,7 @@
             <class name="com.juaracoding.magang.tests.user.deny.UserCrossModuleDenyE2ETest" />
             <class name="com.juaracoding.magang.api.user.UserGroupAApiTest" />
             <class name="com.juaracoding.magang.tests.user.aji.ActivityHistoryTest" />
+            <class name="com.juaracoding.magang.tests.user.aji.CorrectionTest" />
         </classes>
     </test>
 
