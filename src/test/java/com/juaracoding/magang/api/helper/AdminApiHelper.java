@@ -603,14 +603,22 @@ public final class AdminApiHelper {
      */
     public static String createPendingOvertime(String overtimeInIso, String overtimeOutIso, String notes) {
         ApiSession session = loginAsDefaultUser();
+        return createPendingOvertimeForUser(session.token(), session.userId(), overtimeInIso, overtimeOutIso, notes);
+    }
+
+    /**
+     * Seeding pengajuan Lembur untuk user tertentu via POST /overtime.
+     */
+    public static String createPendingOvertimeForUser(String userToken, String userId, String overtimeInIso, String overtimeOutIso, String notes) {
         Map<String, Object> body = new HashMap<>();
+        body.put("user_id", userId);
         body.put("overtime_in", overtimeInIso);
         body.put("overtime_out", overtimeOutIso);
         body.put("notes", notes);
         body.put("time_zone", "+07:00");
 
         Response res = given()
-                .spec(authSpec(session.token()))
+                .spec(authSpec(userToken))
                 .body(body)
         .when()
                 .post(Constants.API_OVERTIME_ENDPOINT)
@@ -624,6 +632,24 @@ public final class AdminApiHelper {
         }
         logger.warn("Seed overtime did not succeed: {}", res.asString());
         return null;
+    }
+
+    /**
+     * Mengambil ID pengajuan lembur terbaru milik user tertentu via GET /overtime.
+     */
+    public static String findLatestUserOvertimeId(String userToken, String userId) {
+        Response res = given()
+                .spec(authSpec(userToken))
+                .queryParam("user_id", userId)
+                .queryParam("$limit", 1)
+                .queryParam("$sort[created_at]", -1)
+        .when()
+                .get(Constants.API_OVERTIME_ENDPOINT)
+        .then()
+                .extract()
+                .response();
+        List<String> ids = res.jsonPath().getList("data.id");
+        return (ids != null && !ids.isEmpty()) ? ids.get(0) : null;
     }
 
     /**
@@ -650,13 +676,13 @@ public final class AdminApiHelper {
         Map<String, Object> body = new HashMap<>();
         body.put("status", approve ? "APPROVED" : "REJECTED");
         body.put("is_approve", approve);
+        body.put("is_approved", approve);
         body.put("approved_by", admin.userId());
         if (!approve && rejectReason != null && !rejectReason.isBlank()) {
             body.put("reason", rejectReason);
             body.put("reason_reject", rejectReason);
             body.put("reject_reason", rejectReason);
             body.put("reject_notes", rejectReason);
-            body.put("notes", rejectReason);
         }
 
         Response res = given()

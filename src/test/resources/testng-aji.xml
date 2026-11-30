@@ -19,6 +19,7 @@
         <classes>
             <class name="com.juaracoding.magang.tests.user.aji.ActivityHistoryTest" />
             <class name="com.juaracoding.magang.tests.user.aji.CorrectionTest" />
+            <class name="com.juaracoding.magang.tests.user.aji.OvertimeTest" />
         </classes>
     </test>
 
