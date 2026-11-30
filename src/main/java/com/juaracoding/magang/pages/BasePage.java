@@ -28,6 +28,7 @@ import java.util.Map;
 public abstract class BasePage {
 
     private static final By MUI_DRAWER_PAPER = By.cssSelector("div.MuiDrawer-paper");
+    private static final By MUI_PICKER_DIALOG = By.cssSelector("div.MuiPickersPopper-root, div[role='dialog']");
     private static final By MUI_SNACKBAR_OR_ALERT =
             By.cssSelector("div.MuiSnackbarContent-message, div.MuiAlert-message");
 
@@ -234,6 +235,160 @@ public abstract class BasePage {
         } catch (Exception e) {
             return "";
         }
+    }
+
+    /**
+     * Memeriksa apakah ada SwipeableDrawer MUI yang sedang tampil terbuka.
+     */
+    public boolean isDrawerOpen() {
+        List<WebElement> drawers = driver.findElements(MUI_DRAWER_PAPER);
+        for (WebElement drawer : drawers) {
+            if (drawer.isDisplayed()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Locator input field di dalam SwipeableDrawer berdasarkan label teks (misal 'Jam masuk', 'Jam keluar').
+     */
+    protected By drawerInputLocatorByLabel(String labelText) {
+        return By.xpath("//div[contains(@class,'MuiDrawer-paper')]//label[normalize-space()='"
+                + labelText + "']/following::input[1]");
+    }
+
+    /**
+     * Membuka popup MUI DateTimePicker di dalam SwipeableDrawer berdasarkan teks label form.
+     */
+    protected void openDrawerDateTimePickerByLabel(String labelText) {
+        By calendarBtnLoc = By.xpath(
+                "//div[contains(@class,'MuiDrawer-paper')]//label[normalize-space()='" + labelText
+                        + "']/following::div[contains(@class,'MuiFormControl-root')][1]//button");
+        List<WebElement> btns = driver.findElements(calendarBtnLoc);
+        if (!btns.isEmpty()) {
+            clickWithJS(btns.get(0));
+        } else {
+            WebElement input = waitForVisibility(drawerInputLocatorByLabel(labelText));
+            clickWithJS(input);
+        }
+        waitForVisibility(MUI_PICKER_DIALOG);
+        sleepQuietly(350);
+    }
+
+    /**
+     * Memilih tanggal, jam (24 jam), & menit pada MUI DateTimePicker di dalam SwipeableDrawer berdasarkan label.
+     */
+    protected void selectDrawerDateTimeByLabel(String labelText, int dayOfMonth, int hour24, int minute) {
+        openDrawerDateTimePickerByLabel(labelText);
+
+        By dayBtnLoc = By.xpath(
+                "//div[contains(@class,'MuiPickersPopper-root') or @role='dialog']"
+                        + "//button[contains(@class,'MuiPickersDay-root') and not(contains(@class,'Mui-disabled')) and not(@disabled) and normalize-space()='"
+                        + dayOfMonth + "']");
+        WebElement dayBtn = waitForVisibility(dayBtnLoc);
+        clickWithJS(dayBtn);
+        sleepQuietly(400);
+
+        selectMuiClockNumber(String.valueOf(hour24));
+        sleepQuietly(400);
+        selectMuiClockNumber(String.format("%02d", minute));
+        sleepQuietly(350);
+
+        List<WebElement> okBtns = driver.findElements(By.xpath(
+                "//div[contains(@class,'MuiPickersPopper-root') or @role='dialog']//button[normalize-space()='OK']"));
+        if (!okBtns.isEmpty()) {
+            clickWithJS(okBtns.get(0));
+        }
+        waitForInvisibility(MUI_PICKER_DIALOG);
+        sleepQuietly(300);
+    }
+
+    private void selectMuiClockNumber(String label) {
+        String ariaHours = label + " hours";
+        String ariaMinutes = label + " minutes";
+        By numLoc = By.xpath(
+                "//div[contains(@class,'MuiPickersPopper-root') or @role='dialog']//span[contains(@class,'MuiClockNumber-root') and (@aria-label='"
+                        + ariaHours + "' or @aria-label='" + ariaMinutes + "' or normalize-space()='" + label + "')]");
+        List<WebElement> candidates = driver.findElements(numLoc);
+        if (candidates.isEmpty()) {
+            candidates = driver.findElements(By.xpath(
+                    "//div[contains(@class,'MuiPickersPopper-root') or @role='dialog']//span[contains(@class,'MuiClockNumber-root')]"));
+        }
+        if (!candidates.isEmpty()) {
+            WebElement numEl = candidates.get(0);
+            ((JavascriptExecutor) driver).executeScript(
+                    "const r = arguments[0].getBoundingClientRect();"
+                            + "const x = r.left + r.width/2, y = r.top + r.height/2;"
+                            + "const mask = document.querySelector('.MuiClock-squareMask') || arguments[0];"
+                            + "['mousedown','mouseup','click'].forEach(t => "
+                            + "mask.dispatchEvent(new MouseEvent(t, {bubbles:true, cancelable:true, clientX:x, clientY:y})));",
+                    numEl);
+        }
+    }
+
+    /**
+     * Mengambil nilai atribut value pada input di dalam SwipeableDrawer berdasarkan label teks.
+     */
+    protected String getDrawerInputValueByLabel(String labelText) {
+        WebElement el = waitForVisibility(drawerInputLocatorByLabel(labelText));
+        String val = el.getAttribute("value");
+        return val != null ? val.trim() : "";
+    }
+
+    /**
+     * Memasang MutationObserver read-only sebelum klik submit agar pesan Snackbar MUI tertangkap ke sessionStorage
+     * sebelum Router.reload() menyegarkan ulang halaman.
+     */
+    protected String submitAndCaptureSnackbarAcrossReload(By submitButtonLocator) {
+        ((JavascriptExecutor) driver).executeScript(
+                "sessionStorage.removeItem('__sqaCapturedSnackbar');"
+                        + "window.__sqaCapturedSnackbar = '';"
+                        + "const capture = () => {"
+                        + "  const els = document.querySelectorAll('.MuiSnackbar-root .MuiSnackbarContent-message, .MuiSnackbarContent-message, div.MuiAlert-message');"
+                        + "  for (const el of els) {"
+                        + "    if (el.closest('#__next-route-announcer__')) continue;"
+                        + "    const t = (el.innerText || el.textContent || '').trim();"
+                        + "    if (t && t !== 'HADIR') { window.__sqaCapturedSnackbar = t; sessionStorage.setItem('__sqaCapturedSnackbar', t); }"
+                        + "  }"
+                        + "};"
+                        + "if (window.__sqaObs) { try { window.__sqaObs.disconnect(); } catch (e) {} }"
+                        + "window.__sqaObs = new MutationObserver(capture);"
+                        + "window.__sqaObs.observe(document.body, { childList: true, subtree: true, characterData: true });"
+                        + "capture();"
+        );
+        WebElement submitBtn = waitForVisibility(submitButtonLocator);
+        clickWithJS(submitBtn);
+
+        long deadline = System.currentTimeMillis() + 10_000L;
+        while (System.currentTimeMillis() < deadline) {
+            try {
+                Object captured = ((JavascriptExecutor) driver).executeScript(
+                        "return sessionStorage.getItem('__sqaCapturedSnackbar') || window.__sqaCapturedSnackbar || '';"
+                );
+                if (captured != null && !captured.toString().isBlank()) {
+                    return captured.toString().trim();
+                }
+                List<WebElement> msgs = driver.findElements(
+                        By.cssSelector("div.MuiSnackbar-root div.MuiSnackbarContent-message, div.MuiSnackbarContent-message, div.MuiAlert-message"));
+                for (WebElement msg : msgs) {
+                    if (msg.isDisplayed() && !msg.getText().isBlank()) {
+                        return msg.getText().trim();
+                    }
+                }
+                if (!isDrawerOpen()) {
+                    sleepQuietly(350);
+                    Object afterReload = ((JavascriptExecutor) driver).executeScript(
+                            "return sessionStorage.getItem('__sqaCapturedSnackbar') || '';"
+                    );
+                    return afterReload != null ? afterReload.toString().trim() : "";
+                }
+            } catch (Exception ignored) {
+                // Retry during Router.reload() transition
+            }
+            sleepQuietly(50);
+        }
+        return "";
     }
 
     /**
