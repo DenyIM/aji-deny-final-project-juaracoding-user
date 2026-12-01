@@ -24,6 +24,7 @@
             <class name="com.juaracoding.magang.tests.user.aji.UserProfileTest" />
             <class name="com.juaracoding.magang.tests.user.aji.LeaderStaffTest" />
             <class name="com.juaracoding.magang.tests.user.aji.UserCrossModuleAjiE2ETest" />
+            <class name="com.juaracoding.magang.api.user.UserGroupBApiTest" />
         </classes>
     </test>
 
