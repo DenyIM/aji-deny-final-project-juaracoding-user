@@ -215,6 +215,20 @@ public final class AdminApiHelper {
      * @return true jika HTTP 200/201
      */
     public static boolean activateUserWithAdminUplinerAndLeave(String userId, int leaveAmount) {
+        ApiSession admin = loginAsHybridAdmin();
+        return activateUserWithCustomUplinerAndLeave(userId, admin.userId(), leaveAmount);
+    }
+
+    /**
+     * Mengaktifkan user uji terisolasi dengan upliner_id kustom (Admin atau Leader bawahan)
+     * serta kuota cuti opsional (leave_amount >= 0).
+     *
+     * @param userId      ID user uji
+     * @param uplinerId   ID upliner/leader atasan
+     * @param leaveAmount jumlah kuota cuti awal (negatif jika tidak diset)
+     * @return true jika HTTP 200/201
+     */
+    public static boolean activateUserWithCustomUplinerAndLeave(String userId, String uplinerId, int leaveAmount) {
         if (userId == null || userId.isBlank()) {
             return false;
         }
@@ -222,7 +236,7 @@ public final class AdminApiHelper {
         Map<String, Object> body = new HashMap<>();
         body.put("is_active", true);
         body.put("isVerified", true);
-        body.put("upliner_id", admin.userId());
+        body.put("upliner_id", (uplinerId != null && !uplinerId.isBlank()) ? uplinerId : admin.userId());
         body.put("employee_type_id", "93ead3fc-6a90-4741-9f89-856a83182225"); // PKWT agar masuk /apps/absent (bukan /mitra)
         if (leaveAmount >= 0) {
             body.put("job_level_id", "d9c079bd-c9b9-44eb-98df-65f96f75534b");

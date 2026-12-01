@@ -34,6 +34,7 @@
             <class name="com.juaracoding.magang.tests.user.aji.CorrectionTest" />
             <class name="com.juaracoding.magang.tests.user.aji.OvertimeTest" />
             <class name="com.juaracoding.magang.tests.user.aji.UserProfileTest" />
+            <class name="com.juaracoding.magang.tests.user.aji.LeaderStaffTest" />
         </classes>
     </test>
 
