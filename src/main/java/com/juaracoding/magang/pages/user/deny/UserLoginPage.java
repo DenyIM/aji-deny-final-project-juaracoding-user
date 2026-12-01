@@ -106,7 +106,7 @@ public class UserLoginPage extends BasePage {
     }
 
     public void loginWithDefaultUser() {
-        String decodedPassword = SecurityUtil.decode(Constants.USER_PASSWORD_ENCODED);
+        String decodedPassword = SecurityUtil.decodeOrThrow(Constants.USER_PASSWORD_ENCODED, "USER_PASSWORD");
         login(Constants.USER_EMAIL, decodedPassword);
     }
 

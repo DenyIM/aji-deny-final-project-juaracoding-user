@@ -129,7 +129,10 @@ public abstract class BaseApiTest {
     }
 
     public static Response authenticate(String email, String encodedPassword) {
-        String plainPassword = SecurityUtil.decode(encodedPassword);
+        String envHint = Constants.HYBRID_ADMIN_EMAIL.equalsIgnoreCase(email)
+                ? "HYBRID_ADMIN_PASSWORD"
+                : "USER_PASSWORD";
+        String plainPassword = SecurityUtil.decodeOrThrow(encodedPassword, envHint);
 
         Map<String, Object> payload = new HashMap<>();
         payload.put("email", email);
@@ -155,7 +158,10 @@ public abstract class BaseApiTest {
      * @return nilai cookie sesi hadir_app_magang atau null jika gagal
      */
     public static String authenticateBffSessionCookie(String email, String encodedPassword) {
-        String plainPassword = SecurityUtil.decode(encodedPassword);
+        String envHint = Constants.HYBRID_ADMIN_EMAIL.equalsIgnoreCase(email)
+                ? "HYBRID_ADMIN_PASSWORD"
+                : "USER_PASSWORD";
+        String plainPassword = SecurityUtil.decodeOrThrow(encodedPassword, envHint);
 
         Map<String, Object> payload = new HashMap<>();
         payload.put("strategy", "local");

@@ -13,7 +13,7 @@ public final class Constants {
     // ==========================================
     // WEB UI URLS (MOBILE MIRRORING KARYAWAN)
     // ==========================================
-    public static final String BASE_URL = "https://magang.dikahadir.com";
+    public static final String BASE_URL = EnvConfig.get("HADIR_BASE_URL", "https://magang.dikahadir.com");
     public static final String USER_LOGIN_URL = BASE_URL + "/absen/login";
     public static final String USER_REGISTER_URL = BASE_URL + "/absen/register";
     public static final String USER_FORGOT_PASSWORD_URL = BASE_URL + "/absen/forgot-password";
@@ -38,7 +38,7 @@ public final class Constants {
     // ==========================================
     // REAL BACKEND API URI & ENDPOINTS (FEATHERSJS)
     // ==========================================
-    public static final String API_BASE_URI = "https://api-dev.dikahadir.com/hadir-api-magang";
+    public static final String API_BASE_URI = EnvConfig.get("HADIR_API_BASE_URI", "https://api-dev.dikahadir.com/hadir-api-magang");
     public static final String API_STATIC_UPLOADS_BASE_URI = "https://api-dev.dikahadir.com/uploads";
     public static final String API_AUTH_ENDPOINT = "/authentication";
     public static final String API_AUTH_MANAGEMENT_ENDPOINT = "/auth-management";
@@ -87,16 +87,18 @@ public final class Constants {
     public static final String BFF_CLIENT_OVERTIME_REPORT_ENDPOINT = "/api/client/overtime-report";
 
     // ==========================================
-    // CREDENTIALS (BASE64 ENCODED - NO PLAINTEXT)
+    // CREDENTIALS (.env / OS ENV -> BASE64 IN RUNTIME)
     // ==========================================
-    public static final String USER_EMAIL = "hadirsqa1@gmail.com";
-    public static final String USER_NAME = "Hadir SQA Testing 1";
-    public static final String USER_NIK = "D8240010";
-    public static final String USER_PASSWORD_ENCODED = "U1FBQEhhZGlyMTIzNDU=";
+    public static final String USER_EMAIL = EnvConfig.get("USER_EMAIL", "hadirsqa1@gmail.com");
+    public static final String USER_NAME = EnvConfig.get("USER_NAME", "Hadir SQA Testing 1");
+    public static final String USER_NIK = EnvConfig.get("USER_NIK", "D8240010");
+    public static final String USER_PASSWORD_ENCODED =
+            EnvConfig.getEncodedSecret("USER_PASSWORD_B64", "USER_PASSWORD");
 
     // Kredensial Admin khusus untuk Hybrid @Before/@After API Approval & Seeding
-    public static final String HYBRID_ADMIN_EMAIL = "admin@hadir.com";
-    public static final String HYBRID_ADMIN_PASSWORD_ENCODED = "TWFnYW5nU1FBX0pDQDEyMw==";
+    public static final String HYBRID_ADMIN_EMAIL = EnvConfig.get("HYBRID_ADMIN_EMAIL", "admin@hadir.com");
+    public static final String HYBRID_ADMIN_PASSWORD_ENCODED =
+            EnvConfig.getEncodedSecret("HYBRID_ADMIN_PASSWORD_B64", "HYBRID_ADMIN_PASSWORD");
 
     // Pool 34 NIK master DIKA terverifikasi yang belum terpakai akun aktif hadirsqa1@gmail.com (D8240010)
     public static final String[] VALID_NIK_POOL = {

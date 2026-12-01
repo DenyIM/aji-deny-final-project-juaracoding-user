@@ -28,6 +28,20 @@ public final class SecurityUtil {
     }
 
     /**
+     * Mendekode string Base64 wajib dengan validasi fail-fast apabila kredensial belum dikonfigurasi
+     * di {@code .env}, Environment Variable, atau JVM System Property.
+     */
+    public static String decodeOrThrow(String base64String, String envKeyHint) {
+        if (base64String == null || base64String.trim().isEmpty()) {
+            throw new IllegalStateException(
+                    "Kredensial [" + envKeyHint + "] belum dikonfigurasi. "
+                            + "Salin file .env.example menjadi .env dan isi kredensial, "
+                            + "atau set melalui OS Environment Variable / -D" + envKeyHint + "=...");
+        }
+        return decode(base64String);
+    }
+
+    /**
      * Meng-encode string plaintext menjadi format Base64.
      *
      * @param plainText string plaintext
