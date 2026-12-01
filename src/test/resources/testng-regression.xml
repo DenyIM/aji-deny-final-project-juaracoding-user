@@ -29,6 +29,7 @@
             <class name="com.juaracoding.magang.tests.user.aji.OvertimeTest" />
             <class name="com.juaracoding.magang.tests.user.aji.UserProfileTest" />
             <class name="com.juaracoding.magang.tests.user.aji.LeaderStaffTest" />
+            <class name="com.juaracoding.magang.tests.user.aji.UserCrossModuleAjiE2ETest" />
         </classes>
     </test>
 

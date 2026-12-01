@@ -1126,14 +1126,19 @@ public final class AdminApiHelper {
             int leaveAmount
     ) {
         ApiSession admin = loginAsHybridAdmin();
+        String photoId = uploadTestPhoto(admin.token(), "valid_photo.jpg");
         Map<String, Object> body = new HashMap<>();
         body.put("nik", nik);
         body.put("fullname", fullname);
         body.put("email", email);
         body.put("password", SecurityUtil.decode(encodedPassword));
+        body.put("company_code", "DIKA");
         body.put("leave_amount", leaveAmount);
         body.put("is_active", true);
         body.put("isVerified", true);
+        if (photoId != null && !photoId.isBlank()) {
+            body.put("photo", photoId);
+        }
 
         Response res = given()
                 .spec(authSpec(admin.token()))
