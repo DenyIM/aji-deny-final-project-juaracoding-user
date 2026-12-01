@@ -1,0 +1,1271 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Karyawan SIT Report - HADIR Magang Automation</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css"></style></head><body class="spa -report dark">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Karyawan Web UI (Selenium) & REST Assured API Execution</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">01-12-2026 17:47:14</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('exception-view')">
+<a id="nav-exception" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bug"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('category-view')">
+<a id="nav-category" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-tag"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
+<ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" href="#">positive</a><a class="dropdown-item" href="#">regression</a><a class="dropdown-item" href="#">TesterDeny</a><a class="dropdown-item" href="#">SeleniumWebUI</a><a class="dropdown-item" href="#">negative</a><a class="dropdown-item" href="#">RESTAssuredAPI</a><a class="dropdown-item" href="#">smoke</a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="fail" test-id="1"
+          author=""
+          tag="RESTAssuredAPI TesterDeny negative regression"
+          device="">
+          <div class="test-detail">
+            <p class="name">testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect</p>
+            <p class="text-sm">
+              <span>5:47:58 PM</span> / <span>00:00:03:621</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect</h5>
+<span class='badge badge-success'>12.01.2026 5:47:58 PM</span>
+<span class='badge badge-danger'>12.01.2026 5:48:02 PM</span>
+<span class='badge badge-default'>00:00:03:621</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">RESTAssuredAPI</span>
+<span class="badge badge-pill badge-default">TesterDeny</span>
+<span class="badge badge-pill badge-default">negative</span>
+<span class="badge badge-pill badge-default">regression</span></div>
+<div class="m-t-10 m-l-5">SIT_USR_API_047: Buat pengajuan Cuti melebihi sisa kuota cuti tahunan (60 hari) [KNOWN DEFECT]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:48:02 PM</td>
+        <td>
+          SIT_USR_API_047 [High|P1 Known Defect] POST /api/leave 60 hari -&gt; HTTP 200
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>5:48:02 PM</td>
+        <td>
+          Test case failed: [KNOWN DEFECT] Sistem wajib menolak pengajuan cuti 60 hari yang melebihi sisa kuota tahunan (12 hari) seharusnya ditolak (4xx), aktual HTTP 200 | {"id":"701da85b-31a8-4745-ba77-9679c599af83","leave_date_from":"2027-01-10T00:00:00.000Z","notes":"Quota60Days API 1796118478949","leave_type_id":"d69b6b99-047e-4d9d-80e2-20c3967c01b3","leave_date_to":"2027-03-10T00:00:00.000Z","user_id":"1... expected [true] but found [false]
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>5:48:02 PM</td>
+        <td>
+          <textarea readonly class="code-block">java.lang.AssertionError: [KNOWN DEFECT] Sistem wajib menolak pengajuan cuti 60 hari yang melebihi sisa kuota tahunan (12 hari) seharusnya ditolak (4xx), aktual HTTP 200 | {"id":"701da85b-31a8-4745-ba77-9679c599af83","leave_date_from":"2027-01-10T00:00:00.000Z","notes":"Quota60Days API 1796118478949","leave_type_id":"d69b6b99-047e-4d9d-80e2-20c3967c01b3","leave_date_to":"2027-03-10T00:00:00.000Z","user_id":"1... expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1590)
+	at org.testng.Assert.assertTrue(Assert.java:57)
+	at com.juaracoding.magang.api.user.UserGroupAApiTest.assertRejectedClientError(UserGroupAApiTest.java:238)
+	at com.juaracoding.magang.api.user.UserGroupAApiTest.testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect(UserGroupAApiTest.java:1231)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+	at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+	at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+</textarea>
+          
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="2"
+          author=""
+          tag="RESTAssuredAPI TesterDeny negative regression"
+          device="">
+          <div class="test-detail">
+            <p class="name">testSIT_USR_API_083_EmployeeDeleteAccountRejected</p>
+            <p class="text-sm">
+              <span>5:48:02 PM</span> / <span>00:00:08:773</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">testSIT_USR_API_083_EmployeeDeleteAccountRejected</h5>
+<span class='badge badge-success'>12.01.2026 5:48:02 PM</span>
+<span class='badge badge-danger'>12.01.2026 5:48:11 PM</span>
+<span class='badge badge-default'>00:00:08:773</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">RESTAssuredAPI</span>
+<span class="badge badge-pill badge-default">TesterDeny</span>
+<span class="badge badge-pill badge-default">negative</span>
+<span class="badge badge-pill badge-default">regression</span></div>
+<div class="m-t-10 m-l-5">SIT_USR_API_083: Karyawan biasa mencoba menghapus akunnya sendiri atau akun user lain via DELETE /users/{id}</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:48:11 PM</td>
+        <td>
+          SIT_USR_API_083 [Critical|P1] DELETE /users own(9cab4d4d-3fdd-4d1c-b985-4e3f9ce7c453)=200, other(cb0a111f-82e2-41bb-9a34-ca277e7503dd)=200
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>5:48:11 PM</td>
+        <td>
+          Test case failed: [KNOWN SECURITY] DELETE /users/{own_id} oleh user biasa seharusnya ditolak (401/403/404), aktual HTTP 200 | {"id":"9cab4d4d-3fdd-4d1c-b985-4e3f9ce7c453","nik":"D7231978","upliner_id":"1014c910-17df-4ccf-95f3-ae3af6a7d226","upliner2_id":null,"upliner3_id":null,"photo":"82de77abcdf0f7c849c76ffc73fbc9f70067fee019a1cf91c73038bd1d07e966.jpeg","fullnam... expected [true] but found [false]
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>5:48:11 PM</td>
+        <td>
+          <textarea readonly class="code-block">java.lang.AssertionError: [KNOWN SECURITY] DELETE /users/{own_id} oleh user biasa seharusnya ditolak (401/403/404), aktual HTTP 200 | {"id":"9cab4d4d-3fdd-4d1c-b985-4e3f9ce7c453","nik":"D7231978","upliner_id":"1014c910-17df-4ccf-95f3-ae3af6a7d226","upliner2_id":null,"upliner3_id":null,"photo":"82de77abcdf0f7c849c76ffc73fbc9f70067fee019a1cf91c73038bd1d07e966.jpeg","fullnam... expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1590)
+	at org.testng.Assert.assertTrue(Assert.java:57)
+	at com.juaracoding.magang.api.user.UserGroupAApiTest.assertRejectedAuthOrForbidden(UserGroupAApiTest.java:231)
+	at com.juaracoding.magang.api.user.UserGroupAApiTest.testSIT_USR_API_083_EmployeeDeleteAccountRejected(UserGroupAApiTest.java:1374)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+	at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+	at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+</textarea>
+          
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="3"
+          author=""
+          tag="RESTAssuredAPI TesterDeny negative regression"
+          device="">
+          <div class="test-detail">
+            <p class="name">testSIT_USR_API_117_TamperedJwtSignatureRejected</p>
+            <p class="text-sm">
+              <span>5:48:11 PM</span> / <span>00:00:06:693</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">testSIT_USR_API_117_TamperedJwtSignatureRejected</h5>
+<span class='badge badge-success'>12.01.2026 5:48:11 PM</span>
+<span class='badge badge-danger'>12.01.2026 5:48:18 PM</span>
+<span class='badge badge-default'>00:00:06:693</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">RESTAssuredAPI</span>
+<span class="badge badge-pill badge-default">TesterDeny</span>
+<span class="badge badge-pill badge-default">negative</span>
+<span class="badge badge-pill badge-default">regression</span></div>
+<div class="m-t-10 m-l-5">SIT_USR_API_117: Akses endpoint terproteksi menggunakan JWT token dengan signature dimodifikasi (Tampered JWT)</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:48:18 PM</td>
+        <td>
+          SIT_USR_API_117 [Critical|P1] Tampered JWT -&gt; /users=401, /share-report=401
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>5:48:18 PM</td>
+        <td>
+          Test case passed: testSIT_USR_API_117_TamperedJwtSignatureRejected
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="4"
+          author=""
+          tag="TesterDeny negative SeleniumWebUI regression"
+          device="">
+          <div class="test-detail">
+            <p class="name">testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect</p>
+            <p class="text-sm">
+              <span>5:49:16 PM</span> / <span>00:00:23:766</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect</h5>
+<span class='badge badge-success'>12.01.2026 5:49:16 PM</span>
+<span class='badge badge-danger'>12.01.2026 5:49:40 PM</span>
+<span class='badge badge-default'>00:00:23:766</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">TesterDeny</span>
+<span class="badge badge-pill badge-default">negative</span>
+<span class="badge badge-pill badge-default">SeleniumWebUI</span>
+<span class="badge badge-pill badge-default">regression</span></div>
+<div class="m-t-10 m-l-5">SIT_USR_UI_109: Submit pengajuan Cuti melebihi sisa kuota (> 30 hari / 60 hari) harus ditolak validasi batas kuota [KNOWN DEFECT]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:49:27 PM</td>
+        <td>
+          SIT_USR_UI_109 [Known Defect Check] - Submit cuti 60 hari (2026-12-02 s/d 2027-01-30) pada kuota 12 hari.
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:49:40 PM</td>
+        <td>
+          SIT_USR_UI_109 Actual Result -&gt; snackbar=[Berhasil melakukan request cuti], createdId=[4d9d926c-a8ab-4192-9817-8c09c81f9376]
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>5:49:40 PM</td>
+        <td>
+          Test case failed: [KNOWN DEFECT] Sistem wajib menolak pengajuan cuti 60 hari yang melebihi sisa kuota tahunan (12 hari), namun aplikasi live meloloskan submit dengan snackbar='Berhasil melakukan request cuti' dan createdId=4d9d926c-a8ab-4192-9817-8c09c81f9376 expected [true] but found [false]
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>5:49:40 PM</td>
+        <td>
+          <textarea readonly class="code-block">java.lang.AssertionError: [KNOWN DEFECT] Sistem wajib menolak pengajuan cuti 60 hari yang melebihi sisa kuota tahunan (12 hari), namun aplikasi live meloloskan submit dengan snackbar='Berhasil melakukan request cuti' dan createdId=4d9d926c-a8ab-4192-9817-8c09c81f9376 expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1590)
+	at org.testng.Assert.assertTrue(Assert.java:57)
+	at com.juaracoding.magang.tests.user.deny.LeaveAndSickTest.testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect(LeaveAndSickTest.java:295)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+	at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+	at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+</textarea>
+          
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>5:49:40 PM</td>
+        <td>
+          Failure Evidence Screenshot:
+    <div class="row mb-3"><div class="col-md-3">
+    
+
+                <a href="data:image/png;base64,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SMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAHSV+g0AABAASURBVAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEEjJAAAAAAAEUjIAAAAAAIGUDAAAAABAICUDAAAAABBIyQAAAAAABFIyAAAAAACBlAwAAAAAQCAlAwAAAAAQSMkAAAAAAARSMgAAAAAAgZQMAAAAAEAgJQMAAAAAEHQWAAAWhm+Ojv/32clDM42RmcbheuPwTH1ibr7A1VvU3jbcVRuudQ51da7t6vyV/t7fGugrAAC8pbXN1OsFAGgxtU6/7uW1MT43963R8a+fOvvt0XHhmNdPX3v7OwcWvXdwcfO2eb/Aq1NvNAoA0GKkZABoRVIyr14zIn965NTfjZxUkHkjNTvyHw4N3rV6sL9DUObaSckA0IKkZABoRVIyr8bM/Pw/HD39qcMnTzRmC7wZlnd2fGLN8o+uHOhqaytw9aRkAGhBUjIAtCIpmWv21LmZ3/nBoeZtgTfbtuu6v7Zl7Q3dtQJXSUoGgBbkQ2cAAG8dXzl55pf2HtCRaRF7z03vfPLAF0+MFQAAqs+uZABoRXYlc7Um5uZ//8BIMyUXaD0fXL7kcxtX9xh2wRWzKxkAWpCUDACtSErmqjx1buY9zzz/w2nv62hd267r/tINw83bAldASgaAFmTABQBAtc2X8rHnjurItLi956Y//tyx+QIAQFVJyQAA1XbP88cfHpso0PL+Y2yiuVwLAADVJCUDAFTY106d/ZuRkwUqorlc/+XU2QIAQAWZlQwArcisZK7Escbs1if2n5mdK1Adizvan91xQ/O2wM9mVjIAtCBv4AAAqupTPzqhI1M5zUX7qcO20gMAVI+UDABQSccas/cfGy1QQfcdOXW0PlsAAKgUKRkAoJL+7NDx6fn5AhXUXLp/ffhEAQCgUqRkAIDqeXa6/oAtyVTZ/cdGD0z7qy0AAFUiJQMAVM9/jk2YkUylTc/PPzw2UQAAqA4pGQCger5x+myBirOMAQCqRUoGAKiYs7Nz3zljOyeV11zGdeO+AQCqQ0oGAKiYb42OC3Avo6t3V2+poNquJb3ry0LUXMaP+KUIAEB1SMkAABWzb2qmLHD9w3t3btm76bJy/MCN6x7Zuu4jr3DVqnUnbtn4QHktrR9c+dDNm8dv2dpofu3cvHfLytu7ytVZt+aRG9c9tLEsTHvGzxUAACqiswAAUCnPTtfLwvbBod6t7e2lf/D2Mvngjw/ed+R06Ry/v7xx1q9a9931vWVi7M+fGfvqZNm+bOCvhgY/f2PH6JMjD7/SdQMPbV9WDu9/9/ELj46MfrbW9fSPysJkMQMAVIiUDABQMQcXen1b8v7ezn2nz/Ysve5Dy8uDJy4efeL40d8r16qr97a+jp7ZmQfHpi8/0f0bg10DL3P8/Mv43FDvwPjJm546fvDC44Mjk9+stx+6vv+TQyMPj7zSP7aqu33s0ocDZ0b/aH9ZsBb8YgYAqBIDLgAAKuZIvVEWsqGBXV1Tuw+e3jPd+fblSy8dvmPr5sbNQ+fvbdzY+IV1d1w68VMPz1v0wM1bxnesvfv8hIzaHVs2je9Y95Xrhz5/48bx7WvvuDCh4oGbt/5gy5of7Fz/9YvH19zxUy9jxZK3dzV2H7nYkS86cWjtY8/86shLhmlcenj+zuCO0rFr/fmZGHvPz7UY2nvL5kdWlYVpoS9mAIBKkZIBACpmgde3u5d290ycu3dm8v7x+kDf4rvL1Wp25DUf6pi656lD906WsnzV3QPtew7u7/veM32Pn3y81nf3hv4Xvm/DQM+eHx44f/zpM0e6+z+ysXbZ0/R1DMzVHz9Vrs7R55Y/NravzO4+uK/zsX3bDpQFTkoGAKgQAy4AAKiQlbf3tT9+5OjBUg4+P/74siW3DZV7R6788o7tNw3vqE3dtfe5+17444UnDq09UbYv6b99sKeUqafPzb2ju6+Us80zU+NnPnDqwviFseN7phffev746cuebG7+aAEAgIVCSgYAqJjVtc4zszNlQVq/oXdHqT9aG/7ypguPG+3vGFxZRo5d8RO0bejuGJ08+41L/39dSx9624pba/NHphujpfTU2suPh/dOzV3aMFufmnvJM03Ojq6o7eov950tXLPmYi4AAFSEARcAABWzgOtb7ZP9PVPnpi+NJ356sl4W9f5910u+sb3t0vDhXZ0vfsfb+Mb+sSN9Kx7a1L/+hbPrB2+tzXz2f/9v7ZMHtj15aM9suVJHx/fN1bavXnTZwf7hvTs3/9faiy9ioP/SC2/rKbwMKRkAoEKkZACAillV6ygLU/+KXdfNPX7i0Af2H774te/Mo3M9u9ZcPsV4rH6kvfvWdd3n7/cO/mX/T50deffzU6uXDT208UUV+ELP3D40fGt3uWKnPnFyevXS4e9tXLL9hQO9A/96fd/WuekHDzVD89SzpRmaLwTrrv4vL+1+UUqenSod6xdfbNkL3MJdzAAAFSQlAwBUzILdyLlr5XUbGlMPXjYZ+fg3J+e2Ll6x68XHTh2998zcjtUbGzu3NLYNTo9Njl7+PAePPve7x+sbVgw/MtS9++Cp3Y2eO7dtGd+59ftDbXsmrnxbctl94MB7j0wPLBv6/i1bm5c3tq2+tUx9dv9z950/eeye483QvGb/zi3jO4a2j0/s+8l1x754un7+1C2bH1lVFji7kgEAKqRtpl4vAECLqXXKK/xMXz155gP7Dxcud8fWzZ+pjXc++ePS3Lvo9p7y9KmJJ67g2u1L+m9sm90zOnmwXIvzl3eU0amzD09efqKr97a+9rHx8d0LdLR19uVNw+9ftrjAS9QbjQIAtBgpGQBakZTMKzgzO7fqf56pzxdepPa3N228s/3sT1IyLa/WVo7/4pa+dh+U5GVIyQDQgrxvAwComMUd7b+2eFHhJ4b23rLpzkXzj54+UaiO5jLWkQEAKsSOJwCA6vntpf0Pj00ULhrZ9pjNyNXTXMYFAIDqsAsAAKB6blvaV6Di3iMlAwBUipQMAFA9Q7XOP1i1tEBlNRfwqlpHAQCgOqRkAIBK+tM1yxd3eC9HJfV3tN+zZnkBAKBS/PgBAFBJKzs77lw9WKCCPj68bEWnLckAABXTNlOvFwCgxdQ6/WlcsjOzc1uf2H+sMVugOprwvCB1AAACDElEQVQR+dmfv6G7ra3Az1ZvNAoA0GLsSgYAqKrFHe3/dP2QIEeFNJfrFzYN68gAAFUkJQMAVNi7Bvr+4udWFKiI5nL9zSWLCgAAFSQlAwBU258MLWsG5QIt732D/c3lWgAAqCYpGQCg8r60afjGnq4CLWxHb/cXNg0XAAAqS0oGAKi8xR3tj9604dcX9xZoSe8e6PvO29b3GJEMAFBlUjIAwFtBf0f7t7au+2PTA2g9d60e/Lcta5tLtAAAUGVtM/V6AQBaTK2zs8A1+eeTZz78w8P1+QJvup62ti9sGn7fYH+Bq1RvNAoA0GKkZABoRVIyr8aB6fpnRk59/vjo9LyizJuju63twysG7hoa3NhdK3D1pGQAaEFSMgC0IimZV+9offbTIyf/8djpyTlBmTdOb3vbR1cu/djQslW1jgLXSkoGgBYkJQNAK5KSea2Mz819e3Ti66fONG+b9wu8Pha1t71zoO+9g/3vGujrazcWmVdLSgaAFiQlA0ArkpJ5Pfz76Ph3z04emmmMzDQO1xuHZ+oTNixzTZrheLirNlzrHOrqXNvV+cv9vbcN9BV47UjJANCCpGQAaEVSMgALmZQMAC3IR88AAAAAAAikZAAAAAAAAikZAAAAAIBASgYAAAAAIJCSAQAAAAAIpGQAAAAAAAIpGQAAAACAQEoGAAAAACCQkgEAAAAACP4fAAD//7A0m+gAAAAGSURBVAMAJNV8+CKc6AgAAAAASUVORK5CYII=" data-featherlight="image"><span class="badge badge-gradient-primary">base64 img</span></a>
+          
+    
+
+    </div></div>
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="5"
+          author=""
+          tag="TesterDeny positive SeleniumWebUI regression smoke"
+          device="">
+          <div class="test-detail">
+            <p class="name">testSIT_USR_UI_079_SubmitValidLatePermit</p>
+            <p class="text-sm">
+              <span>5:50:19 PM</span> / <span>00:00:24:515</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">testSIT_USR_UI_079_SubmitValidLatePermit</h5>
+<span class='badge badge-success'>12.01.2026 5:50:19 PM</span>
+<span class='badge badge-danger'>12.01.2026 5:50:43 PM</span>
+<span class='badge badge-default'>00:00:24:515</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">TesterDeny</span>
+<span class="badge badge-pill badge-default">positive</span>
+<span class="badge badge-pill badge-default">SeleniumWebUI</span>
+<span class="badge badge-pill badge-default">regression</span>
+<span class="badge badge-pill badge-default">smoke</span></div>
+<div class="m-t-10 m-l-5">SIT_USR_UI_079: Submit form 'Ajukan Izin Terlambat' dengan Tanggal, Jam, dan Keterangan valid</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:50:27 PM</td>
+        <td>
+          SIT_USR_UI_079 - Membuka drawer Ajukan Izin Terlambat &amp; submit data valid (akun terisolasi).
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:50:42 PM</td>
+        <td>
+          Snackbar hasil submit Terlambat: 
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>5:50:43 PM</td>
+        <td>
+          Test case passed: testSIT_USR_UI_079_SubmitValidLatePermit
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="6"
+          author=""
+          tag="TesterDeny positive SeleniumWebUI regression"
+          device="">
+          <div class="test-detail">
+            <p class="name">testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi</p>
+            <p class="text-sm">
+              <span>5:51:07 PM</span> / <span>00:00:10:527</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi</h5>
+<span class='badge badge-success'>12.01.2026 5:51:07 PM</span>
+<span class='badge badge-danger'>12.01.2026 5:51:18 PM</span>
+<span class='badge badge-default'>00:00:10:527</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=6</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">TesterDeny</span>
+<span class="badge badge-pill badge-default">positive</span>
+<span class="badge badge-pill badge-default">SeleniumWebUI</span>
+<span class="badge badge-pill badge-default">regression</span></div>
+<div class="m-t-10 m-l-5">SIT_USR_UI_153: [E2E] Admin menolak Izin Off dengan alasan -> status Ditolak & teks Alasan Ditolak tampil di /apps/absent/permit</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:51:10 PM</td>
+        <td>
+          SIT_USR_UI_153 [Hybrid API+UI] - Seed Izin Off + Reject Admin dengan alasan spesifik.
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>5:51:18 PM</td>
+        <td>
+          Kartu Izin Off Rejected terverifikasi di UI:
+SQA E2E Temp
+Izin Off
+Status
+Catatan
+Alasan Ditolak
+Tanggal Dibuat
+: 16-12-2026, 00:00
+:  Ditolak
+:  E2E_Reject_Off_1796118670426
+:  Kuota tim operasional penuh E2E 1796118670426
+:  01-12-2026, 17:51
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>5:51:18 PM</td>
+        <td>
+          Test case passed: testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">1</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>3</span>
+</span>
+<p class="name">java.lang.AssertionError</p>
+<p class="duration text-sm">3 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.AssertionError</h4>
+<span status="fail" class='badge log badge-danger'>3 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:47:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:48:02 PM</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>testSIT_USR_API_083_EmployeeDeleteAccountRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:49:16 PM</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="test-wrapper row view category-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">7</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>2</span>
+</span>
+<p class="name">positive</p>
+<p class="duration text-sm">2 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>positive</h4>
+<span status="pass" class='badge log pass-bg'>2 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:50:19 PM</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>testSIT_USR_UI_079_SubmitValidLatePermit</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:51:07 PM</td>
+<td>
+<a href="#" class="linked" test-id='6' id='6'>testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>3</span>
+<span class='badge log badge-danger'>3</span>
+</span>
+<p class="name">regression</p>
+<p class="duration text-sm">6 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>regression</h4>
+<span status="pass" class='badge log pass-bg'>3 passed</span>
+<span status="fail" class='badge log badge-danger'>3 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:47:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:48:02 PM</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>testSIT_USR_API_083_EmployeeDeleteAccountRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:48:11 PM</td>
+<td>
+<a href="#" class="linked" test-id='3' id='3'>testSIT_USR_API_117_TamperedJwtSignatureRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:49:16 PM</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:50:19 PM</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>testSIT_USR_UI_079_SubmitValidLatePermit</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:51:07 PM</td>
+<td>
+<a href="#" class="linked" test-id='6' id='6'>testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>3</span>
+<span class='badge log badge-danger'>3</span>
+</span>
+<p class="name">TesterDeny</p>
+<p class="duration text-sm">6 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>TesterDeny</h4>
+<span status="pass" class='badge log pass-bg'>3 passed</span>
+<span status="fail" class='badge log badge-danger'>3 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:47:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:48:02 PM</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>testSIT_USR_API_083_EmployeeDeleteAccountRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:48:11 PM</td>
+<td>
+<a href="#" class="linked" test-id='3' id='3'>testSIT_USR_API_117_TamperedJwtSignatureRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:49:16 PM</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:50:19 PM</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>testSIT_USR_UI_079_SubmitValidLatePermit</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:51:07 PM</td>
+<td>
+<a href="#" class="linked" test-id='6' id='6'>testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>2</span>
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">SeleniumWebUI</p>
+<p class="duration text-sm">3 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>SeleniumWebUI</h4>
+<span status="pass" class='badge log pass-bg'>2 passed</span>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:49:16 PM</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:50:19 PM</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>testSIT_USR_UI_079_SubmitValidLatePermit</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:51:07 PM</td>
+<td>
+<a href="#" class="linked" test-id='6' id='6'>testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+<span class='badge log badge-danger'>3</span>
+</span>
+<p class="name">negative</p>
+<p class="duration text-sm">4 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>negative</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+<span status="fail" class='badge log badge-danger'>3 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:47:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:48:02 PM</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>testSIT_USR_API_083_EmployeeDeleteAccountRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:48:11 PM</td>
+<td>
+<a href="#" class="linked" test-id='3' id='3'>testSIT_USR_API_117_TamperedJwtSignatureRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:49:16 PM</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+<span class='badge log badge-danger'>2</span>
+</span>
+<p class="name">RESTAssuredAPI</p>
+<p class="duration text-sm">3 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>RESTAssuredAPI</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+<span status="fail" class='badge log badge-danger'>2 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:47:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>17:48:02 PM</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>testSIT_USR_API_083_EmployeeDeleteAccountRejected</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:48:11 PM</td>
+<td>
+<a href="#" class="linked" test-id='3' id='3'>testSIT_USR_API_117_TamperedJwtSignatureRejected</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">smoke</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>smoke</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>17:50:19 PM</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>testSIT_USR_UI_079_SubmitValidLatePermit</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>01-12-2026 17:47:14</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>01-12-2026 17:51:25</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Tests Passed</p>
+<h3>3</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Tests Failed</p>
+<h3>3</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Tests</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='50%'>
+<b>3</b> tests passed
+</small>
+</div>
+<div>
+<small data-tooltip='50%'><b>3</b> tests failed,
+<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Log events</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='events-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='15%'><b>3</b> events passed</small></div>
+<div>
+<small data-tooltip='36%'><b>7</b> events failed,
+<b data-tooltip='%'>9</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"testSIT_USR_API_047_BffLeaveExceedingQuota60Days_KnownDefect":3.621,"testSIT_USR_API_083_EmployeeDeleteAccountRejected":8.773,"testSIT_USR_API_117_TamperedJwtSignatureRejected":6.693,"testSIT_USR_UI_109_SubmitLeaveExceedingQuotaMustBeRejected_KnownDefect":23.766,"testSIT_USR_UI_079_SubmitValidLatePermit":24.515,"testSIT_USR_UI_153_AdminRejectsOffPermitWithReasonSyncedToUserUi":10.527
+};
+</script>
+<div class="row">
+<div class="col-lg-6 col-md-12 category-container">
+<div class="card">
+<div class="card-header"><p>Tags</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
+<tr>
+<td>positive</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>regression</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>TesterDeny</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>SeleniumWebUI</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>66.667%</td>
+</tr>
+<tr>
+<td>negative</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>RESTAssuredAPI</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>33.333%</td>
+</tr>
+<tr>
+<td>smoke</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="col-lg-6 col-md-12 sysenv-container">
+<div class="card">
+<div class="card-header"><p>System/Environment</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Value</th></tr></thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>HADIR Mobile Mirroring (magang.dikahadir.com/absen/login)</td>
+</tr>
+<tr>
+<td>API Base URI</td>
+<td>https://api-dev.dikahadir.com/hadir-api-magang</td>
+</tr>
+<tr>
+<td>Java Version</td>
+<td>21.0.12.1</td>
+</tr>
+<tr>
+<td>Operating System</td>
+<td>Windows 11</td>
+</tr>
+<tr>
+<td>SDET Tester Deny</td>
+<td>Karyawan Features Group A (155 TCs: 84 UI + 71 API)</td>
+</tr>
+<tr>
+<td>SDET Tester Aji</td>
+<td>Karyawan Features Group B (149 TCs: 76 UI + 73 API)</td>
+</tr>
+<tr>
+<td>Total Karyawan Scenarios</td>
+<td>304 Test Cases (160 UI + 144 API)</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 3,
+failParent: 3,
+warningParent: 0,
+skipParent: 0,
+childCount: 5,
+passChild: 0,
+failChild: 0,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 0,
+failGrandChild: 0,
+warningGrandChild: 0,
+skipGrandChild: 0,
+infoGrandChild: 0,
+eventsCount: 5,
+passEvents: 3,
+failEvents: 7,
+warningEvents: 0,
+skipEvents: 0,
+infoEvents: 9
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c05cd28cde1617b9d0c05a831daff6cb97fd9fd5/spark/js/spark-script.js"></script>
+<script type="text/javascript"></script></body>
+</html>
