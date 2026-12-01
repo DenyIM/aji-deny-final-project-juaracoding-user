@@ -1541,6 +1541,53 @@ public final class AdminApiHelper {
         }
     }
 
+    /**
+     * Seeding record activity absen masuk (IN) kemarin dengan {@code time_out = null}
+     * untuk menguji dialog 'Anda belum melakukan absen keluar' (SIT_USR_UI_050, 051, 055).
+     */
+    public static String createUnclosedYesterdayActivityForUser(String userToken, String userId) {
+        double[] coords = getFirstActiveLocationCoordinates();
+        String yesterdayIn = isoUtcTimestamp(-1, 1);
+        ApiSession admin = loginAsHybridAdmin();
+        Map<String, Object> body = new HashMap<>();
+        body.put("user_id", userId);
+        body.put("status", "IN");
+        body.put("time_in", yesterdayIn);
+        body.put("time_out", null);
+        body.put("latitude", String.valueOf(coords[0]));
+        body.put("longitude", String.valueOf(coords[1]));
+        body.put("is_wfh", false);
+        body.put("notes", "Pending Out Yesterday " + System.currentTimeMillis());
+        body.put("time_zone", "+07:00");
+
+        Response res = given()
+                .spec(authSpec(admin.token()))
+                .body(body)
+        .when()
+                .post(Constants.API_ACTIVITY_ENDPOINT)
+        .then()
+                .extract()
+                .response();
+        logger.info("Seed Admin POST /activity (IN yesterday) -> HTTP {}", res.getStatusCode());
+
+        String activityId = null;
+        try {
+            activityId = res.jsonPath().getString("id");
+            if (activityId == null || activityId.isBlank()) {
+                activityId = res.jsonPath().getString("data.id");
+            }
+        } catch (Exception ignored) {
+        }
+        if (activityId == null || activityId.isBlank()) {
+            Response listRes = queryActivitiesByDateRange(userToken, pastDateYmd(2), futureDateYmd(1));
+            List<String> ids = listRes.jsonPath().getList("data.id");
+            if (ids != null && !ids.isEmpty()) {
+                activityId = ids.get(0);
+            }
+        }
+        return activityId;
+    }
+
     public static String futureDateYmd(int plusDays) {
         return LocalDate.now().plusDays(plusDays).format(DateTimeFormatter.ISO_LOCAL_DATE);
     }
