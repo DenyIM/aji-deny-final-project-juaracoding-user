@@ -33,6 +33,7 @@
             <class name="com.juaracoding.magang.tests.user.aji.ActivityHistoryTest" />
             <class name="com.juaracoding.magang.tests.user.aji.CorrectionTest" />
             <class name="com.juaracoding.magang.tests.user.aji.OvertimeTest" />
+            <class name="com.juaracoding.magang.tests.user.aji.UserProfileTest" />
         </classes>
     </test>
 
